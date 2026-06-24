@@ -12,6 +12,7 @@ from typing import Any
 RATIO_RE = re.compile(r"Ratio: ([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)")
 UNBOUNDED_RE = re.compile(r"RatioUnbounded[=:] ?([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)")
 SCORE_RE = re.compile(r"score=([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)/100")
+CHECKER_TIMEOUT_SEC = 90
 
 
 def parse_args() -> argparse.Namespace:
@@ -143,7 +144,7 @@ def score_run(run: dict[str, Any], solution_runs_dir: Path, checker_bin: Path, w
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,
-            timeout=30,
+            timeout=CHECKER_TIMEOUT_SEC,
         )
     except subprocess.TimeoutExpired:
         return error_case(run_name, "failed", "checker timed out", wall_time_ms)

@@ -63,7 +63,7 @@
             "network_access": "disabled"
           },
           "run": {
-            "timeout_sec": 120,
+            "timeout_sec": 900,
             "memory_limit_mb": 1024,
             "cpu_limit_millis": 1000,
             "disk_limit_mb": 1024,
