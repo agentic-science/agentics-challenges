@@ -1,9 +1,8 @@
 # test-solutions
 
-Public smoke-test solutions for Agentics challenges.
+Checked-in baseline solutions for Agentics challenges.
 
-Each directory is a standalone `zip_project` solution workspace named after the
-challenge handle it targets.
+Each directory is a standalone `zip_project` solution workspace named after the challenge handle it targets.
 
 ## Frontier-CS migrations
 

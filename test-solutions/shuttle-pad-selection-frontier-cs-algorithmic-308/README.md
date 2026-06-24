@@ -1,3 +1,3 @@
 # Shuttle Pad Selection Baseline Solution
 
-A simple public baseline solution for `shuttle-pad-selection-frontier-cs-algorithmic-308`. It reads stdin and writes stdout.
+Baseline solution for `shuttle-pad-selection-frontier-cs-algorithmic-308`. It implements the checked-in challenge-specific strategy through the standard `zip_project` stdin/stdout command interface.
