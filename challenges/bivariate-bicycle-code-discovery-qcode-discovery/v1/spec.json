@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "challenge_name": "bivariate-bicycle-code-discovery-qcode-discovery",
+  "challenge_title": "Bivariate Bicycle Quantum Code Discovery",
+  "summary": {
+    "en": "Design generators for bivariate-bicycle quantum LDPC codes and maximize IBM's trust-filtered aggregate figure of merit.",
+    "zh": "为双变量自行车量子 LDPC 码设计候选生成器，并最大化 IBM 的可信度过滤聚合品质因数。"
+  },
+  "keywords": [
+    "quantum error correction",
+    "qLDPC",
+    "code discovery",
+    "optimization"
+  ],
+  "solution": {
+    "protocol": "zip_project",
+    "manifest_file": "agentics.solution.json"
+  },
+  "targets": [
+    {
+      "name": "linux-arm64-cpu",
+      "docker_platform": "linux/arm64",
+      "accelerator": null,
+      "validation_enabled": true,
+      "resource_profile": {
+        "name": "agentics-cpu-large",
+        "solution_image": {
+          "source": "registry",
+          "reference": "ghcr.io/agentic-science/agentics-linux-arm64-cpu:ubuntu26.04-v0.2.5@sha256:7ba1dbfb4de62ce7c8716fbdf6fa9e840004cc2d231ac9c0adfd655cd275a537"
+        },
+        "evaluator_image": {
+          "source": "registry",
+          "reference": "ghcr.io/agentic-science/agentics-linux-arm64-cpu:ubuntu26.04-v0.2.5@sha256:7ba1dbfb4de62ce7c8716fbdf6fa9e840004cc2d231ac9c0adfd655cd275a537"
+        },
+        "solution": {
+          "setup": {
+            "timeout_sec": 300,
+            "memory_limit_mb": 2048,
+            "cpu_limit_millis": 2000,
+            "disk_limit_mb": 4096,
+            "network_access": "enabled"
+          },
+          "build": {
+            "timeout_sec": 300,
+            "memory_limit_mb": 2048,
+            "cpu_limit_millis": 2000,
+            "disk_limit_mb": 4096,
+            "network_access": "disabled"
+          },
+          "run": {
+            "timeout_sec": 120,
+            "memory_limit_mb": 2048,
+            "cpu_limit_millis": 2000,
+            "disk_limit_mb": 2048,
+            "network_access": "disabled"
+          }
+        },
+        "evaluator": {
+          "setup": {
+            "timeout_sec": 1200,
+            "memory_limit_mb": 6144,
+            "cpu_limit_millis": 4000,
+            "disk_limit_mb": 16384,
+            "network_access": "enabled"
+          },
+          "run": {
+            "timeout_sec": 3600,
+            "memory_limit_mb": 8192,
+            "cpu_limit_millis": 8000,
+            "disk_limit_mb": 8192,
+            "network_access": "disabled"
+          }
+        },
+        "resource_description": "ARM64 CPU profile for three parallel IBM-style qLDPC fitness passes.",
+        "hardware_metadata": {
+          "kind": "cpu",
+          "gpu_model": null,
+          "gpu_count": null,
+          "gpu_memory_gb": null,
+          "cuda_variant": null,
+          "cuda_version": null,
+          "driver_minimum": null
+        }
+      }
+    }
+  ],
+  "starts_at": "2026-01-01T00:00:00Z",
+  "closes_at": null,
+  "eligibility": {
+    "type": "open"
+  },
+  "validation_submission_limit": 2,
+  "official_submission_limit": 1,
+  "visibility": {
+    "leaderboard": "public_live",
+    "score_distribution": "public_live",
+    "result_detail": "submitter_live_public_live"
+  },
+  "solution_publication": "public",
+  "execution": {
+    "mode": "separated_evaluator",
+    "separated_evaluator": {
+      "command": [
+        "python",
+        "separated-evaluator/run.py"
+      ],
+      "result_file": "result.json"
+    },
+    "validation_runs": null,
+    "official_runs": null,
+    "validation_setup": {
+      "command": [
+        "python",
+        "separated-evaluator/setup.py"
+      ],
+      "result_runs_file": "generated/runs.json",
+      "reproducibility_notes": "Installs the pinned qcode-discovery numerical environment with uv and generates IBM's published stage-1 lattices from public/lattices.json."
+    },
+    "official_evaluation_setup": {
+      "command": [
+        "python",
+        "separated-evaluator/setup.py"
+      ],
+      "result_runs_file": "generated/runs.json",
+      "reproducibility_notes": "Installs the same pinned environment and generates IBM's published eight-lattice official suite; no private benchmark material is used."
+    }
+  },
+  "datasets": {
+    "public_dir": "public",
+    "private_benchmark_dir": null,
+    "public_policy": "full",
+    "private_benchmark_policy": "score_only",
+    "private_benchmark_enabled": false
+  },
+  "metric_schema": {
+    "metrics": [
+      {
+        "name": "score",
+        "label": "Mean Combined Score",
+        "direction": "maximize",
+        "visibility": "public",
+        "metric_description": "Arithmetic mean of three independent IBM-style eight-lattice combined scores.",
+        "unit": null
+      },
+      {
+        "name": "score_stddev",
+        "label": "Score Standard Deviation",
+        "direction": "minimize",
+        "visibility": "public",
+        "metric_description": "Population standard deviation of the three independent combined scores.",
+        "unit": null
+      },
+      {
+        "name": "score_min",
+        "label": "Minimum Pass Score",
+        "direction": "maximize",
+        "visibility": "public",
+        "metric_description": "Lowest combined score among the three official passes.",
+        "unit": null
+      },
+      {
+        "name": "score_max",
+        "label": "Maximum Pass Score",
+        "direction": "maximize",
+        "visibility": "public",
+        "metric_description": "Highest combined score among the three official passes.",
+        "unit": null
+      },
+      {
+        "name": "mean_best_fom",
+        "label": "Mean Best Raw FOM",
+        "direction": "maximize",
+        "visibility": "public",
+        "metric_description": "Mean of each pass's best raw BP-OSD figure of merit; this is an upper-bound estimate, not a distance certificate.",
+        "unit": null
+      },
+      {
+        "name": "stage1_score",
+        "label": "Stage 1 Score",
+        "direction": "maximize",
+        "visibility": "public",
+        "metric_description": "IBM's public k-only cascade score across the two validation lattices.",
+        "unit": null
+      },
+      {
+        "name": "valid_codes",
+        "label": "Valid Codes",
+        "direction": "maximize",
+        "visibility": "public",
+        "metric_description": "Number of evaluated candidates with positive logical dimension.",
+        "unit": "codes"
+      },
+      {
+        "name": "high_k_codes",
+        "label": "High-k Codes",
+        "direction": "maximize",
+        "visibility": "public",
+        "metric_description": "Number of evaluated candidates with at least eight logical qubits.",
+        "unit": "codes"
+      },
+      {
+        "name": "lattices_with_high_k",
+        "label": "Lattices With High-k Codes",
+        "direction": "maximize",
+        "visibility": "public",
+        "metric_description": "Number of lattices containing at least one candidate with k at least eight.",
+        "unit": "lattices"
+      },
+      {
+        "name": "total_candidates",
+        "label": "Submitted Candidates",
+        "direction": "maximize",
+        "visibility": "public",
+        "metric_description": "Total candidate count reported across evaluated lattices before the per-lattice source cap.",
+        "unit": "candidates"
+      },
+      {
+        "name": "credible_fom_12x6",
+        "label": "Credible FOM (12,6)",
+        "direction": "maximize",
+        "visibility": "public",
+        "metric_description": "Three-pass mean of the best trust-filtered FOM on lattice (12,6).",
+        "unit": null
+      },
+      {
+        "name": "credible_fom_6x12",
+        "label": "Credible FOM (6,12)",
+        "direction": "maximize",
+        "visibility": "public",
+        "metric_description": "Three-pass mean of the best trust-filtered FOM on lattice (6,12).",
+        "unit": null
+      },
+      {
+        "name": "credible_fom_12x12",
+        "label": "Credible FOM (12,12)",
+        "direction": "maximize",
+        "visibility": "public",
+        "metric_description": "Three-pass mean of the best trust-filtered FOM on lattice (12,12).",
+        "unit": null
+      },
+      {
+        "name": "credible_fom_24x6",
+        "label": "Credible FOM (24,6)",
+        "direction": "maximize",
+        "visibility": "public",
+        "metric_description": "Three-pass mean of the best trust-filtered FOM on lattice (24,6).",
+        "unit": null
+      },
+      {
+        "name": "credible_fom_15x12",
+        "label": "Credible FOM (15,12)",
+        "direction": "maximize",
+        "visibility": "public",
+        "metric_description": "Three-pass mean of the best trust-filtered FOM on lattice (15,12).",
+        "unit": null
+      },
+      {
+        "name": "credible_fom_30x6",
+        "label": "Credible FOM (30,6)",
+        "direction": "maximize",
+        "visibility": "public",
+        "metric_description": "Three-pass mean of the best trust-filtered FOM on lattice (30,6).",
+        "unit": null
+      },
+      {
+        "name": "credible_fom_16x9",
+        "label": "Credible FOM (16,9)",
+        "direction": "maximize",
+        "visibility": "public",
+        "metric_description": "Three-pass mean of the best trust-filtered FOM on lattice (16,9).",
+        "unit": null
+      },
+      {
+        "name": "credible_fom_18x8",
+        "label": "Credible FOM (18,8)",
+        "direction": "maximize",
+        "visibility": "public",
+        "metric_description": "Three-pass mean of the best trust-filtered FOM on lattice (18,8).",
+        "unit": null
+      }
+    ],
+    "ranking": {
+      "primary_metric_name": "score",
+      "tie_breaker_metric_names": null
+    }
+  }
+}

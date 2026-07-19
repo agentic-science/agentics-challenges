@@ -1,0 +1,15 @@
+[project]
+name = "agentics-qcode-discovery-evaluator"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "galois==0.4.10",
+  "ldpc==2.4.1",
+  "numpy==2.3.5",
+  "qldpc==0.2.6",
+  "scipy==1.17.0",
+  "sympy==1.14.0",
+]
+
+[tool.uv]
+package = false
