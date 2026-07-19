@@ -1,0 +1,10 @@
+{
+  "protocol": "zip_project",
+  "protocol_version": 1,
+  "note": "Published IBM qcode-discovery seed generator adapted to the Agentics JSON interface.",
+  "commands": {
+    "setup": null,
+    "build": null,
+    "run": "run.sh"
+  }
+}
